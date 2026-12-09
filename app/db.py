@@ -11,10 +11,13 @@ class Store:
         self.path = Path(path)
 
     def connect(self):
-        db = sqlite3.connect(self.path, isolation_level=None, timeout=4)
+        db = sqlite3.connect(self.path, isolation_level=None, timeout=10)
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA foreign_keys=ON")
-        db.execute("PRAGMA busy_timeout=4000")
+        # The duty check may evaluate up to 2000 rows inside a release
+        # transaction; wait for the serialized writer instead of failing the
+        # concurrent submit immediately (check budget is 10 seconds).
+        db.execute("PRAGMA busy_timeout=10000")
         return db
 
     def initialize(self):

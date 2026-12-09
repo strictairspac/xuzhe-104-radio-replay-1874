@@ -45,6 +45,8 @@ def command_handler(args, service, actor):
         return getattr(service, command)()
     if command == "releases":
         return service.info(actor)
+    if command == "checks":
+        return service.check_runs(actor, args.after, args.limit)
     if command == "deltas":
         return service.deltas(actor, args.after, args.ceiling, args.limit)
     if command == "audit":
@@ -54,7 +56,7 @@ def command_handler(args, service, actor):
     body = input_file(args.input)
     if command == "search":
         return service.search(actor, body, args.observe)
-    if command == "preview":
+    if command in ("preview", "check"):
         return service.preview(actor, body)
     if command == "feedback":
         return service.add_feedback(actor, body)

@@ -50,9 +50,10 @@ def live_search(db, query, actor):
 def validate_examples(rows, policy, actor, examples=None, current=None):
     current = current or {"revision": 0, "generation": 0}
     cases = examples if examples is not None else DEMOS
-    if not isinstance(cases, (list, tuple)) or not 1 <= len(cases) <= 100:
-        raise BusinessError("Supply 1–100 query examples")
+    if not isinstance(cases, (list, tuple)) or not 1 <= len(cases) <= 2000:
+        raise BusinessError("Supply 1–2000 query examples")
     output = []
+    seen = {}
     for case in cases:
         if not isinstance(case, (list, tuple)) or len(case) != 2:
             raise BusinessError("Each example is [query, expected_top_id]")
@@ -60,6 +61,12 @@ def validate_examples(rows, policy, actor, examples=None, current=None):
         query = object_value(query, "example query")
         if expected is not None and not isinstance(expected, str):
             raise BusinessError("Expected item ID must be a string or null")
+        # Rerunning the same check row must not move the hit ratio: evaluate
+        # each unique [query, expected] case once and count it only once.
+        identity = dump([query, expected])
+        if identity in seen:
+            continue
+        seen[identity] = True
         result = execute(query, rows, policy, context_for(actor, current, query))
         actual = result["items"][0]["id"] if result["items"] else None
         output.append({"expected": expected, "actual": actual, "pass": actual == expected})

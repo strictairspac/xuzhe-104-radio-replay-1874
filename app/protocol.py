@@ -55,13 +55,16 @@ def dispatch_get(service, actor, path, query):
         return {"events": service.events(actor, query_integer(query, "after", 0))}
     if path == "/v1/measurements":
         return service.measurements(actor, query_integer(query, "generation"))
+    if path == "/v1/checks":
+        return service.check_runs(actor, query_integer(query, "after", 0),
+                                   query_integer(query, "limit", 50))
     raise Missing("No such endpoint")
 
 
 def dispatch_post(service, actor, path, payload, key):
     if path == "/v1/search":
         return service.search(actor, payload.get("query"), payload.get("observe", False))
-    if path == "/v1/preview":
+    if path in ("/v1/preview", "/v1/check"):
         return service.preview(actor, payload)
     if path == "/v1/feedback":
         return service.add_feedback(actor, payload)

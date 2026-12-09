@@ -62,6 +62,7 @@
       "paths": [
         "app/policies.py",
         "app/release_checks.py",
+        "app/checks.py",
         "app/mutations.py"
       ],
       "tests": [
@@ -73,6 +74,15 @@
         "tests/test_policy.py::PolicyTests.test_preview_checksum_binds_example_set_and_publishes_matching_case",
         "tests/test_policy.py::PolicyTests.test_strict_example_checked_before_release",
         "tests/test_policy.py::PolicyTests.test_workflow_cannot_accidentally_promote_a_pending_draft",
+        "tests/test_duty_checks.py::DutyCheckReportTests.test_preview_covers_fixed_and_spot_with_labeled_ratios",
+        "tests/test_duty_checks.py::DutyCheckReportTests.test_duplicate_reruns_are_counted_once_and_ratio_is_stable",
+        "tests/test_duty_checks.py::DutyCheckReportTests.test_2000_spot_rows_finish_within_time_budget",
+        "tests/test_duty_checks.py::DutyCheckReportTests.test_fixed_sample_failure_blocks_publish_despite_all_passing_spot",
+        "tests/test_duty_checks.py::DutyCheckReportTests.test_good_fixed_and_spot_with_checksum_binding_publishes",
+        "tests/test_duty_checks.py::DutyConcurrencyTests.test_concurrent_check_publishes_only_one_takes_effect",
+        "tests/test_duty_checks.py::DutyHttpTests.test_check_endpoint_reports_groups_and_failed_publish_retains_report",
+        "tests/test_duty_checks.py::DutyCliTests.test_cli_check_file_dedups_2000_rows",
+        "tests/test_duty_checks.py::DutyCliTests.test_cli_failed_publish_keeps_old_generation_and_reports_check",
         "tests/test_releases.py::ReleaseTests.test_ingested_draft_does_not_change_published_search",
         "tests/test_releases.py::ReleaseTests.test_publish_compare_and_swap_and_noop_generation",
         "tests/test_releases.py::ReleaseTests.test_rollback_preserves_current_withdrawals_and_record_values",

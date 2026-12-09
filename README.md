@@ -15,6 +15,7 @@ python3 -m app seed
 python3 -m app demo
 python3 -m app --actor demo-viewer --role viewer search examples/query.json
 python3 -m app --actor demo-viewer --role viewer search examples/dirty-query.json
+python3 -m app check examples/spot-check.json
 python3 -m app operate examples/operation.json --key sample-operation
 python3 -m app --actor demo-viewer --role viewer search examples/after-query.json
 python3 -m app deltas --limit 4
@@ -22,6 +23,9 @@ python3 -m unittest
 ```
 
 正常样例首条结果为 `RF-TIDE`。异常样例命令报告结构化输入错误。
+`check` 同时核对内置固定样例（`DEMOS`，任一不中即禁止发布）与请求中的本周抽查行
+（`spot_checks`，最多 2000 行）；同一核对行重跑只计一次，报告按组给出带名称的命中比例。
+可用 `python3 -m app checks` 查看已保留的核对结果。
 可在已配置 pytest 的测试环境中运行 `pytest -q`。
 
 ## 业务流程
@@ -61,7 +65,8 @@ app/                  Python 应用入口、命令和 HTTP 服务
   inventory.py        有序输入、软撤回与草稿快照
   postings.py         版本化倒排词项及增量更新
   releases.py         发布代次、校验与回滚
-  release_checks.py   样例预演及校验签名
+  release_checks.py   固定样例+抽查的值班核对、去重比例、闸门与校验签名
+  checks.py           分组核对、规范化去重与比例口径（固定样例/本周抽查）
   search.py           请求读取固定代次并分发给领域引擎
   mutations.py        在同一事务内执行领域操作和重新发布
   feedback.py        曝光与反馈登记

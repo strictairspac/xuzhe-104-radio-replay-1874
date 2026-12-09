@@ -22,6 +22,11 @@ def parser():
     search.add_argument("--observe", action="store_true")
     preview = commands.add_parser("preview", help="Preview a staged policy on a draft snapshot")
     preview.add_argument("input")
+    check = commands.add_parser("check", help="Run fixed samples plus weekly spot checks from a JSON file")
+    check.add_argument("input", help="JSON payload with spot_checks (or examples) query rows")
+    checks = commands.add_parser("checks", help="List retained duty-check results")
+    checks.add_argument("--after", type=int, default=0)
+    checks.add_argument("--limit", type=int, default=50)
     for name in ("ingest", "stage", "publish", "rollback", "operate"):
         edit = commands.add_parser(name, help="Apply a versioned JSON change")
         edit.add_argument("input")

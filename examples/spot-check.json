@@ -1,0 +1,50 @@
+{
+  "revision": 1,
+  "spot_checks": [
+    [
+      {
+        "region": "lowbank",
+        "topics": ["harbor"],
+        "air_minute": 110,
+        "minutes": 18
+      },
+      "RF-TIDE"
+    ],
+    [
+      {
+        "region": "hill",
+        "topics": ["harbor"],
+        "air_minute": 110,
+        "minutes": 6
+      },
+      "RF-GUEST"
+    ],
+    [
+      {
+        "region": "lowbank",
+        "topics": ["harbor"],
+        "air_minute": 144,
+        "minutes": 18
+      },
+      "RF-CANAL"
+    ],
+    [
+      {
+        "region": "outbound",
+        "topics": ["harbor"],
+        "air_minute": 110,
+        "minutes": 18
+      },
+      null
+    ],
+    [
+      {
+        "region": "lowbank",
+        "topics": ["harbor"],
+        "air_minute": 110,
+        "minutes": 18
+      },
+      "RF-TIDE"
+    ]
+  ]
+}
