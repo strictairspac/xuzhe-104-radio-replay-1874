@@ -1,0 +1,10 @@
+{
+  "command": "pause_playout",
+  "expected_generation": 1,
+  "payload": {
+    "id": "RF-TIDE",
+    "receipt": "LIC-780",
+    "version": 1,
+    "note": "许可复核暂挂"
+  }
+}
